@@ -14,13 +14,14 @@ This repository contains my coursework and learning progress for the Automated S
 
 | Lab / Quiz | Topic | Status |
 | :--- | :--- | :--- |
-| [Lab 01 — Why Do We Test Software?](./Lab_01_motivation/) | Testing motivation, subtle branch defects, edge cases, and regression testing with pytest. | Completed |
+| [Lab 01 — Why Do We Test Software?](./Lab_01_testing_fundamentals/) | Testing motivation, subtle branch defects, edge cases, and regression testing with pytest. | Completed |
 | [RomanNumeral — Roman Numeral Converter](./RomanNumeral/) | Roman numeral conversion and validation using equivalence partitioning, edge cases, and exception testing. | Completed |
 | [Lab 02 — Writing Effective Test Cases](./Lab_02_effective_test_cases/) | Effective test design focusing on the AAA pattern, test independence vs. shared mutable state, and boundary value analysis. | Completed |
 | [Lab 03 — Descriptive Testing (Week 4)](./Lab_03_descriptive_test_Week4/) | Descriptive test organization using test classes, data-type assertion strategies, and positive/negative validation testing. | Completed |
-| [Lab 04 — Fixtures and Test Setup](https://github.com/Thida-Khaing-may/st211-quizzes-6705140024/tree/main/Lab_04_Fixtures_and_Set_Up) | Reusable test setup using `@pytest.fixture`, fixture parameters, and a `BankAccount` example to reduce repeated setup code. | Completed |
-| [Lab 05 — Parameterized Testing](https://github.com/Thida-Khaing-may/st211-quizzes-6705140024/tree/main/Lab_05_parameterized_testing) | Data-driven testing with `@pytest.mark.parametrize`, multiple parameter combinations, exception testing, custom test IDs, and expected failures (`xfail`). | Completed |
-| Lab 06 — Data-Driven Testing and Mocking | Parameterized fixtures, JSON- and CSV-driven testing, mock objects, return_value, side_effect, dependency injection, patching dependencies, and verifying mock calls. | Completed |
+| [Lab 04 — Fixtures and Test Setup](./Lab_04_Fixtures_and_Setup/) | Reusable test setup using `@pytest.fixture`, fixture parameters, and a `BankAccount` example to reduce repeated setup code. | Completed |
+| [Lab 05 — Parameterized Testing](./Lab_05_Parameterized_Testing/) | Data-driven testing with `@pytest.mark.parametrize`, multiple parameter combinations, exception testing, custom test IDs, and expected failures (`xfail`). | Completed |
+| [Lab 06 — Data-Driven Testing and Mocking](./Lab_06_Data_Driven_and_Mocking/) | Parameterized fixtures, JSON- and CSV-driven testing, mock objects, return_value, side_effect, dependency injection, patching dependencies, and verifying mock calls. | Completed |
+| [Lab 07 — Code Coverage](./Lab_07_Code_Coverage/) | Line and branch coverage with `pytest-cov`, finding untested lines, HTML coverage reports, and comparing weak and complete test suites. | Completed |
 
 
 ---
@@ -54,6 +55,10 @@ This repository contains my coursework and learning progress for the Automated S
 - **Dependency Injection** — Providing dependencies through class constructors so they can be replaced with mock objects during testing.
 - **Verifying Mock Calls** — Using `assert_called()`, `assert_called_once()`, `assert_called_with()`, and `call_count` to verify interactions with dependencies.
 - **Testing Non-Deterministic Behavior** — Mocking random temperature values to test different weather conditions predictably.
+- **Line Coverage (`pytest-cov`)** — Measuring which statements are executed and using `--cov-report=term-missing` to find untested lines.
+- **Branch Coverage (`--cov-branch`)** — Checking that each decision is executed for both its true and false outcomes.
+- **HTML Coverage Reports** — Using `--cov-report=html` to view covered and missed lines in a browser.
+- **Limits of Coverage** — Comparing weak and complete test suites to see that 100% coverage does not guarantee every behavior is tested.
 
 ---
 
@@ -151,12 +156,12 @@ st211-quizzes-6705140024/
 │   │   ├── logins.csv
 │   │   ├── validate.py
 │   │   └── test_csv_driven.py
-│   ├── Patching_Dependencies/
+│   ├── Patching Dependencies/
 │   │   ├── date_utils.py
 │   │   ├── notifications.py
 │   │   ├── test_date_utils.py
 │   │   └── test_notifications.py
-│   ├── Return_Value_and_Dependency_Injection/
+│   ├── Return Value & Dependency Injection/
 │   │   ├── payment.py
 │   │   ├── return_value.py
 │   │   ├── test_payment.py
@@ -169,7 +174,17 @@ st211-quizzes-6705140024/
 │   │   ├── test_problems.py
 │   │   └── test_solutions.py
 │   ├── Weather_Decorator/
+│   │   ├── weather.py
 │   │   └── test_weather_decorator.py
+│   └── README.md
+├── Lab_07_Code_Coverage/
+│   ├── Branch_Coverage/
+│   │   ├── access.py
+│   │   ├── test_access_weak.py
+│   │   └── test_access_complete.py
+│   ├── Line_Coverage/
+│   │   ├── shipping.py
+│   │   └── test_shipping.py
 │   └── README.md
 ├── RomanNumeral/
 │   ├── source/
@@ -182,8 +197,8 @@ st211-quizzes-6705140024/
 
 ## Progress
 
-- **Completed Labs**: Labs 01–06 and the RomanNumeral exercise are documented in the repository.
-- **Test Suites**: The labs include dedicated pytest tests for functional behavior, edge cases, invalid inputs, exceptions, reusable fixtures, and parameterized test cases,data-driven testing, and mocked dependencies.
+- **Completed Labs**: Labs 01–07 and the RomanNumeral exercise are documented in the repository.
+- **Test Suites**: The labs include dedicated pytest tests for functional behavior, edge cases, invalid inputs, exceptions, reusable fixtures, and parameterized test cases, data-driven testing, mocked dependencies, and code coverage.
 - **Documentation**: Individual lab README files describe the objectives, project structure, test execution commands, results, and learning outcomes.
 - **Testing Practice**: I have practiced organizing tests, reducing duplicated setup, testing multiple inputs efficiently, loading test data from JSON and CSV files, controlling dependencies with mocking, and interpreting pytest results, including expected failures.
 - Practiced creating and configuring Python mock objects.
@@ -192,11 +207,13 @@ st211-quizzes-6705140024/
 - Tested sequential return values and iterable exhaustion.
 - Used callable side effects to perform calculations with input arguments.
 - Compared different mock configurations using pytest.
+- Measured line and branch coverage using `pytest-cov`.
+- Used coverage reports to identify untested lines and compare weak and complete test suites.
 
 ---
 
 ## Learning Outcome
 
-Through these labs, I am developing a stronger understanding of software testing principles and automated testing with Python and pytest. I have practiced designing meaningful test cases, organizing reusable test setup, checking valid and invalid inputs, and using parameterization to improve test coverage while reducing repetitive test code.I have also learned to load test cases from JSON and CSV files, use parameterized fixtures for multiple configurations, and apply mocking to test specific conditions in a predictable way.In In Lab 06, I practiced creating mock objects, configuring return_value, using side_effect to simulate exceptions and sequential responses, patching dependencies, applying dependency injection, and verifying mock method calls.
+Through these labs, I am developing a stronger understanding of software testing principles and automated testing with Python and pytest. I have practiced designing meaningful test cases, organizing reusable test setup, checking valid and invalid inputs, and using parameterization to improve test coverage while reducing repetitive test code. I have also learned to load test cases from JSON and CSV files, use parameterized fixtures for multiple configurations, and apply mocking to test specific conditions in a predictable way. In Lab 06, I practiced creating mock objects, configuring return_value, using side_effect to simulate exceptions and sequential responses, patching dependencies, applying dependency injection, and verifying mock method calls. In Lab 07, I measured line and branch coverage with `pytest-cov` and learned that high coverage shows which code was executed, but does not prove that every behavior was tested.
 
 These exercises have helped me understand how to test different behaviors in a controlled and predictable way without relying on real external dependencies. I am also improving my ability to organize test files, interpret pytest results, test edge cases and exceptions, and document testing procedures and outcomes clearly.
